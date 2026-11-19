@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEACH TREES — Judgement: Anderson</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- screen-space cinematic layers -->
+<div id="fx">
+  <div id="slowfx"></div>
+  <div id="psifx"></div>
+  <div id="dmgfx"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="scan"></div>
+  <div id="bars"><i></i><i></i></div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <canvas id="indicators"></canvas>
+  <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitmark"></div>
+
+  <div id="topleft">
+    <div id="floorlabel">LEVEL 001</div>
+    <div id="floorname">LOCKDOWN</div>
+    <div id="objective"></div>
+  </div>
+
+  <div id="topright">
+    <canvas id="minimap" width="170" height="170"></canvas>
+    <div id="hostiles">HOSTILES <b>0</b></div>
+  </div>
+
+  <div id="bossbar" class="hidden">
+    <div id="bossname">BOSS</div>
+    <div class="bar"><i id="bossfill"></i></div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="subs"></div>
+
+  <div id="vitals">
+    <div class="row"><span>HEALTH</span><div class="bar hp"><i id="hpfill"></i></div><b id="hpnum">100</b></div>
+    <div class="row"><span>ARMOUR</span><div class="bar ar"><i id="arfill"></i></div><b id="arnum">0</b></div>
+    <div class="row"><span>PSI</span><div class="bar ps"><i id="psfill"></i></div><b id="psnum">100</b></div>
+    <div id="slocount">SLO-MO <b>0</b> <em>[X]</em></div>
+    <div id="minds">MINDS NEARBY <b>0</b></div>
+  </div>
+
+  <div id="weapon">
+    <div id="modename">RAPID FIRE</div>
+    <div id="ammo"><b id="ammomain">24</b><span id="ammores">/ 96</span></div>
+    <div id="modes"></div>
+    <div id="lawgiver">LAWGIVER MK II · DNA: ANDERSON, C.</div>
+  </div>
+</div>
+
+<!-- TITLE -->
+<div id="screen-title" class="screen">
+  <div class="panel title">
+    <div class="eyebrow">MEGA-CITY ONE · SECTOR 13 · JUSTICE DEPARTMENT FIELD ASSESSMENT</div>
+    <h1>PEACH TREES</h1>
+    <h2>JUDGEMENT: ANDERSON</h2>
+    <p class="lede">200 floors. 75,000 citizens. One clan. The blast shields are down and nobody is coming.</p>
+    <div id="loading">LOADING PEACH TREES…</div>
+    <div class="menu hidden" id="title-menu">
+      <button id="btn-continue" class="hidden">CONTINUE <small id="continue-info"></small></button>
+      <button id="btn-new">NEW ASSESSMENT</button>
+      <button id="btn-help">CONTROLS</button>
+    </div>
+    <div class="foot">Best played full-screen with headphones. Progress checkpoints automatically.</div>
+  </div>
+</div>
+
+<!-- DIFFICULTY -->
+<div id="screen-diff" class="screen hidden">
+  <div class="panel">
+    <div class="eyebrow">SELECT ASSESSMENT GRADE</div>
+    <h3>DIFFICULTY</h3>
+    <div id="diff-list" class="menu"></div>
+    <button class="ghost" data-back>BACK</button>
+  </div>
+</div>
+
+<!-- HELP -->
+<div id="screen-help" class="screen hidden">
+  <div class="panel">
+    <div class="eyebrow">FIELD MANUAL</div>
+    <h3>CONTROLS</h3>
+    <div class="keys">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+      <div><kbd>MOUSE</kbd><span>Aim · hold left button to fire</span></div>
+      <div><kbd>SHIFT</kbd><span>Sprint</span></div>
+      <div><kbd>SPACE</kbd><span>Jump</span></div>
+      <div><kbd>1</kbd>–<kbd>6</kbd> / <kbd>WHEEL</kbd><span>Lawgiver ammunition select</span></div>
+      <div><kbd>R</kbd><span>Reload</span></div>
+      <div><kbd>Q</kbd><span>Psi Sense — see hostile auras through walls</span></div>
+      <div><kbd>F</kbd><span>Psi Shock — trap nearby minds in their own nightmare</span></div>
+      <div><kbd>X</kbd><span>Slo-Mo inhaler — the world drops to a crawl</span></div>
+      <div><kbd>E</kbd><span>Interact / mind-read</span></div>
+      <div><kbd>ESC</kbd><span>Pause</span></div>
+    </div>
+    <p class="note">Psi Awareness is passive: Anderson always feels minds within 20 metres, even through walls. Each one shows as a violet pip around the crosshair (hollow = unaware of you, solid = hunting you, larger = closer) and as a red mark on the map. Precognition is also passive: an amber arc warns you where a shot is about to come from. Red arcs show where you were hit from. Armoured targets shrug off standard rounds — use Armor Piercing, Incendiary or Hi-Ex. Clear every hostile on a floor to release the elevator.</p>
+    <button class="ghost" data-back>BACK</button>
+  </div>
+</div>
+
+<!-- BRIEFING -->
+<div id="screen-brief" class="screen hidden">
+  <div class="panel brief">
+    <div class="eyebrow" id="brief-eyebrow">PEACH TREES</div>
+    <div class="bigfloor" id="brief-floor">001</div>
+    <h3 id="brief-title">LOCKDOWN</h3>
+    <div class="sub" id="brief-sub"></div>
+    <p id="brief-text"></p>
+    <div id="brief-unlock"></div>
+    <button id="btn-deploy">ENTER</button>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div id="screen-pause" class="screen hidden">
+  <div class="panel">
+    <div class="eyebrow">ASSESSMENT SUSPENDED</div>
+    <h3>PAUSED</h3>
+    <div class="menu">
+      <button id="btn-resume">RESUME</button>
+      <button id="btn-restart-cp">RELOAD LAST CHECKPOINT</button>
+      <button id="btn-vol">MUSIC: ON</button>
+      <button id="btn-gfx">GRAPHICS: HIGH</button>
+      <button id="btn-quit">QUIT TO TITLE</button>
+    </div>
+    <div class="foot" id="pause-info"></div>
+  </div>
+</div>
+
+<!-- DEAD -->
+<div id="screen-dead" class="screen hidden">
+  <div class="panel dead">
+    <div class="eyebrow">JUDGE DOWN</div>
+    <h3>ASSESSMENT TERMINATED</h3>
+    <p id="dead-text">"Rookie's down." — Ma-Ma's voice echoes across two hundred floors.</p>
+    <div class="menu">
+      <button id="btn-retry">RELOAD CHECKPOINT</button>
+      <button id="btn-dead-quit">QUIT TO TITLE</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEVEL END -->
+<div id="screen-end" class="screen hidden">
+  <div class="panel">
+    <div class="eyebrow" id="end-eyebrow">FLOOR SECURED</div>
+    <h3 id="end-title">LEVEL CLEAR</h3>
+    <div id="end-stats" class="stats"></div>
+    <button id="btn-next">TAKE THE ELEVATOR</button>
+  </div>
+</div>
+
+<!-- WIN -->
+<div id="screen-win" class="screen hidden">
+  <div class="panel win">
+    <div class="eyebrow">PEACH TREES · LOCKDOWN LIFTED</div>
+    <h3>JUDGEMENT DELIVERED</h3>
+    <p>The blast shields grind open and grey daylight floods the atrium for the first time in hours. Ma-Ma's fall took a very long time. For her.</p>
+    <p class="quote">CHIEF JUDGE: "So. How did she do?"<br>DREDD: "She's a pass."</p>
+    <div id="win-stats" class="stats"></div>
+    <button id="btn-win-title">RETURN TO TITLE</button>
+  </div>
+</div>
+
+<script src="js/three.bundle.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

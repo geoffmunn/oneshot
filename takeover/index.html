@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takeover</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="backdrop"></canvas>
+
+<!-- ───────────── Title ───────────── -->
+<section id="title" class="screen active">
+  <div class="poster">
+    <div class="star">★</div>
+    <h1>TAKEOVER</h1>
+    <p class="tag">Overthrow the evil President Xerxes</p>
+    <div class="btns">
+      <button id="btnBegin" class="btn primary">Begin the Revolution</button>
+      <button id="btnHow" class="btn">How to Play</button>
+    </div>
+    <p class="credit">A graphical remake of the Commodore 64 original by Walwyn</p>
+  </div>
+</section>
+
+<!-- ───────────── Scenario setup ───────────── -->
+<section id="setup" class="screen">
+  <div class="dossier">
+    <div class="stamp">Top Secret</div>
+    <h2>Define the Scenario</h2>
+    <div class="step">
+      <h3><span>1</span>Which government do you want to overthrow?</h3>
+      <div id="optGov" class="spectrum"></div>
+    </div>
+    <div class="step">
+      <h3><span>2</span>What kind of takeover bid is it?</h3>
+      <div id="optReb" class="spectrum"></div>
+    </div>
+    <div class="step">
+      <h3><span>3</span>How strong is President Xerxes' government?</h3>
+      <div id="optDiff" class="strength"></div>
+    </div>
+    <div id="summary" class="summary">Make your three choices above.</div>
+    <div class="btns">
+      <button id="btnBack" class="btn">Back</button>
+      <button id="btnConfirm" class="btn primary" disabled>Confirm Scenario</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Intelligence briefing ───────────── -->
+<section id="briefing" class="screen">
+  <div class="dossier wide">
+    <div class="stamp">Eyes Only</div>
+    <h2>Intelligence Briefing</h2>
+    <p class="lead">At the start of the game, will any of the following buildings join the rebels?
+      <em>Make a note of the likely targets!</em></p>
+    <div id="briefGrid"></div>
+    <div class="btns">
+      <button id="btnDeploy" class="btn primary">Start the Takeover</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Game ───────────── -->
+<section id="game" class="screen">
+  <header class="bar">
+    <div class="logo">★ TAKEOVER</div>
+    <div id="scenarioLine"></div>
+    <div class="tools">
+      <button id="btnHelp" class="btn tiny">How to play</button>
+      <button id="btnSound" class="btn tiny">Sound: on</button>
+      <button id="btnQuit" class="btn tiny">New game</button>
+    </div>
+  </header>
+  <div class="layout">
+    <div class="boardwrap">
+      <canvas id="map"></canvas>
+      <div id="msg"><div id="msgText"></div><button id="msgBtn" class="btn small" hidden>Continue ▸</button></div>
+      <div id="hoverInfo">&nbsp;</div>
+    </div>
+    <aside class="side">
+      <div class="panel" id="turnPanel">
+        <div id="turnWho">—</div>
+        <div id="pips"><i></i><i></i><i></i><i></i></div>
+        <button id="btnPass" class="btn small" disabled>End turn (no move)</button>
+      </div>
+      <div class="panel">
+        <h4>Points <small>first to 35 wins</small></h4>
+        <div class="pts"><label>Government</label><div class="track"><div id="barGov" class="fill gov"></div></div><b id="ptsGov">0</b></div>
+        <div class="pts"><label>Rebels (you)</label><div class="track"><div id="barReb" class="fill reb"></div></div><b id="ptsReb">0</b></div>
+      </div>
+      <div class="panel">
+        <h4>Popularity</h4>
+        <div class="pop">
+          <div class="scale"><span>High</span><span>Medium</span><span>Low</span></div>
+          <div class="col"><div class="tube"><div id="popGov" class="fill gov"></div></div><label>Govt</label></div>
+          <div class="col"><div class="tube"><div id="popReb" class="fill reb"></div></div><label>Rebels</label></div>
+        </div>
+      </div>
+      <div class="panel logp">
+        <h4>Dispatches</h4>
+        <ul id="log"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ───────────── Overlays ───────────── -->
+<div id="help" class="overlay" hidden>
+  <div class="modal helpbox">
+    <h2>How to Play</h2>
+    <div class="helpscroll">
+      <p>You lead the rebel forces trying to take over the government headed by the evil
+        <b>President Xerxes</b>. The game is played on a city map of streets and buildings; the computer
+        plays the government. Points are gained by capturing key buildings, and
+        <b>the first side to reach 35 points wins</b>.</p>
+      <h3>Turns</h3>
+      <p>You and the government take alternate turns. Each turn is up to <b>four consecutive moves</b>.
+        If a move is unsuccessful, play passes to the other side. On each move you may:</p>
+      <ul>
+        <li><b>Activate a building</b> — click it. Every building has a traditional political leaning,
+          loyalty and pro/anti-government bias, but this shifts with your popularity and with how many
+          of the eight surrounding squares each side holds. The points for capturing a building (or for
+          successfully resisting an attack on it) are shown on its badge.</li>
+        <li><b>Seize a street square</b> — click it. This only works if you already occupy more of the
+          eight surrounding squares (streets or buildings) than the opposing colour. Grey neutral squares
+          do not count. Streets help you take buildings later and stop government forces advancing.</li>
+      </ul>
+      <p>At the very start every square is neutral, so your first move must be a building.</p>
+      <h3>Intelligence</h3>
+      <p>Clicking a building shows a <b>free intelligence report</b> on how likely it is to join you
+        before you commit to activating it.</p>
+      <h3>The news</h3>
+      <p>Before each turn one of the special buildings may make the news. If it is held by a side, it helps
+        that side:</p>
+      <ul>
+        <li><b>Radio Station (R), Newspaper Office (N), Xerxes' Palace (X)</b> — enemy street forces may change sides.</li>
+        <li><b>Cathedral (C)</b> — a sermon sways street forces; if neutral, forces from both sides may desert.</li>
+        <li><b>Airport (A), Hospital (H), Bank (B)</b> — popularity shifts.</li>
+      </ul>
+      <p>The Radio Station, Newspaper Office and Cathedral are the most important buildings to hold —
+        but you will probably never manage to capture Xerxes' Palace!</p>
+      <p>Watch out. The government will play a mean game. No one likes to suffer a <b>takeover…</b></p>
+    </div>
+    <div class="btns"><button id="helpClose" class="btn primary">Got it</button></div>
+  </div>
+</div>
+
+<div id="bpanel" class="overlay" hidden>
+  <div class="modal bbox">
+    <img id="bpImg" alt="">
+    <div class="bbody">
+      <div class="kicker">Intelligence report</div>
+      <h2 id="bpName"></h2>
+      <p id="bpMeta"></p>
+      <p id="bpIntel"></p>
+      <p id="bpAround" class="dim"></p>
+      <div class="btns">
+        <button id="bpAct" class="btn primary">Activate building</button>
+        <button id="bpClose" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="news" class="overlay" hidden>
+  <div class="modal tv">
+    <div class="tvhead"><span class="live">● LIVE</span> City Broadcasting Service</div>
+    <div class="tvbody">
+      <img id="newsImg" alt="">
+      <div>
+        <div id="newsIntro"></div>
+        <div id="newsHead"></div>
+      </div>
+    </div>
+    <div class="ticker"><span>NEWSFLASH ··· NEWSFLASH ··· NEWSFLASH ··· NEWSFLASH ··· NEWSFLASH ··· NEWSFLASH ··· NEWSFLASH ··· NEWSFLASH ···</span></div>
+    <div class="btns"><button id="newsBtn" class="btn small" hidden>Continue ▸</button></div>
+  </div>
+</div>
+
+<div id="battle" class="overlay" hidden>
+  <div class="modal battlebox">
+    <div id="battleTitle"></div>
+    <div id="battleIntel"></div>
+    <canvas id="battleCanvas" width="900" height="420" title="Click to fast-forward"></canvas>
+    <div class="battlefoot">
+      <div id="battleResult">Click the battlefield to fast-forward</div>
+      <button id="battleBtn" class="btn small" hidden>Continue ▸</button>
+    </div>
+  </div>
+</div>
+
+<div id="end" class="overlay solid" hidden>
+  <div class="modal endbox">
+    <canvas id="endCanvas" width="900" height="460"></canvas>
+    <div id="endText" class="hide">
+      <h2 id="endTitle"></h2>
+      <p id="endMsg"></p>
+      <div id="endStats"></div>
+      <div class="btns"><button id="btnAgain" class="btn primary">Play Again</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
