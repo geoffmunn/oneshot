@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundart — glide, fold, land</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- in-flight HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-tl">
+    <div class="panel wind">
+      <div class="dial"><div class="dial-ring"></div><div id="windArrow" class="dial-arrow"></div><div class="dial-n">▲</div></div>
+      <div class="wind-text"><span class="label">Wind</span><span id="windSpeed" class="value">0.0</span><span class="unit">m/s</span></div>
+    </div>
+    <div id="weatherChip" class="chip"></div>
+  </div>
+
+  <div class="hud-tc">
+    <div id="roundLabel" class="round-label"></div>
+    <div id="turnLabel" class="turn-label"></div>
+  </div>
+
+  <div class="hud-tr panel" id="scoreboard"></div>
+
+  <div class="hud-bl">
+    <div class="panel gauges">
+      <div class="gauge"><span class="label">Altitude</span><span id="alt" class="big">0</span><span class="unit">m</span></div>
+      <div class="gauge"><span class="label">Airspeed</span><span id="spd" class="big">0</span><span class="unit">m/s</span></div>
+      <div class="gauge"><span class="label">To deck</span><span id="dist" class="big">0</span><span class="unit">m</span></div>
+    </div>
+  </div>
+
+  <div class="hud-br">
+    <div class="panel pickups">
+      <div class="pick"><span class="orb-dot"></span><span id="orbCount" class="value">0</span><span class="label">orbs</span></div>
+      <div class="pick"><span class="label">Gates</span><span id="gatePips" class="pips"><i></i><i></i><i></i></span><span id="multLabel" class="mult">×1</span></div>
+      <div class="pick brake"><span class="label">Brake</span><div class="bar"><div id="brakeFill"></div></div></div>
+    </div>
+  </div>
+
+  <div id="stall" class="stall hidden">STALL — NOSE DOWN</div>
+  <div id="prompt" class="prompt"></div>
+</div>
+
+<div id="banner" class="banner hidden"><div id="bannerKicker" class="kicker"></div><div id="bannerTitle" class="title"></div><div id="bannerSub" class="sub"></div></div>
+
+<!-- title -->
+<div id="title" class="overlay">
+  <div class="title-card">
+    <div class="logo"><span class="logo-sun"></span>SUNDART</div>
+    <div class="tagline">Ride the ramp. Spread your wings. Fold them at exactly the right moment.</div>
+    <div class="players">
+      <span class="label">Pilots</span>
+      <div id="playerPick" class="pick-row">
+        <button data-n="1" class="sel">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button>
+      </div>
+    </div>
+    <button id="startBtn" class="cta">Take off <kbd>Space</kbd></button>
+    <div class="howto">
+      <div><kbd>←</kbd><kbd>→</kbd> steer on the ramp, bank in the air</div>
+      <div><kbd>↑</kbd> dive for speed · <kbd>↓</kbd> pull up to climb (slow down too far and you stall)</div>
+      <div><kbd>Space</kbd> launch → open wings → fold and drop · hold on the deck to brake</div>
+      <div><kbd>I</kbd> invert pitch · <kbd>M</kbd> mute · <kbd>Esc</kbd> pause</div>
+    </div>
+    <div class="rules">You score where you <b>stop</b>, not where you touch down. Orbs are worth 10 each and charge your brake. Thread all three ring gates to double your landing. Miss the deck and the flight scores nothing.</div>
+    <div id="bestLine" class="best"></div>
+  </div>
+</div>
+
+<!-- weather draw -->
+<div id="weather" class="overlay hidden">
+  <div class="weather-card">
+    <div class="kicker" id="weatherKicker">Round 1</div>
+    <div class="weather-title">Weather draw</div>
+    <div id="reel" class="reel"></div>
+    <div id="weatherHint" class="hint">Press <kbd>Space</kbd> to stop the draw</div>
+  </div>
+</div>
+
+<!-- flight result -->
+<div id="result" class="overlay soft hidden">
+  <div class="result-card">
+    <div id="resVerdict" class="verdict"></div>
+    <div id="resLines" class="lines"></div>
+    <div class="total"><span>Flight</span><span id="resTotal">0</span></div>
+    <div class="hint"><kbd>Space</kbd> continue</div>
+  </div>
+</div>
+
+<!-- final -->
+<div id="final" class="overlay hidden">
+  <div class="final-card">
+    <div class="kicker">Final standings</div>
+    <div id="finalWinner" class="winner"></div>
+    <table id="finalTable"></table>
+    <div id="finalBest" class="best"></div>
+    <button id="againBtn" class="cta">Fly again <kbd>Space</kbd></button>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden"><div class="pause-card"><div class="weather-title">Paused</div><div class="hint"><kbd>Esc</kbd> resume · <kbd>R</kbd> back to title</div></div></div>
+<div id="fatal" class="overlay hidden"><div class="pause-card"><div class="weather-title">Sundart needs WebGL 2</div><div class="hint" id="fatalMsg"></div></div></div>
+
+<script src="js/three.bundle.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
