@@ -28,3 +28,86 @@ Is it possible to include the highres 3d models you mentioned? And make all the 
 
 The enemy character graphics are a bit basic, can you make them photorealistic please
 
+## Super Monkey Ball
+
+Are you familiar with Super Monkey Ball and in particular the Monkey Target party game?
+I need a detailed synopsis of the gameplay and mechanics.
+
+### response
+
+Yes, Monkey Target is the gliding party game from the original *Super Monkey Ball* (GameCube, 2001), remade as Monkey Target 2 in the sequel and again in *Banana Mania*. I checked the item and hazard details against fan wikis; the flight feel and target point values below are from memory, so treat exact numbers as approximate.
+
+## Core loop
+
+Each turn is one flight in four phases:
+
+1. **Ramp.** Your monkey, sealed in its ball, rolls down a long ski-jump ramp. You only steer left and right; speed builds on its own, and the ramp curves upward at the end to launch you over open ocean.
+2. **Open.** Pressing A in mid-air splits the ball into two halves that act as wings. The timing matters: opening at the top of the launch arc converts the most speed into glide.
+3. **Glide.** You steer toward targets floating in the sea, collecting bananas hanging in the air on the way.
+4. **Drop.** Pressing A again closes the ball, which ends the glide. You fall ballistically with your remaining momentum, land, bounce and roll.
+
+You score for wherever the ball comes to rest, not where it first touches down. Ending up in the water scores zero for that flight.
+
+## Flight model
+
+- **Pitch trades speed for height.** Pushing forward dives and gains speed; pulling back climbs and bleeds speed.
+- **Stalling.** If you pull back too long, you run out of airspeed and drop.
+- **Banking.** Left and right turn you, and turning costs some height.
+- **Wind.** Each round has a wind direction and strength shown on the HUD, which pushes you during both the glide and the final drop.
+- **HUD.** It shows altitude, speed and wind, which you read to judge the approach.
+- **No re-opening.** Once you close the ball you are committed, so the skill is arriving low and slow before you close.
+
+## Targets and scoring
+
+- Targets are islands painted with scoring zones, each zone a different colour and value.
+- Large, easy zones are worth little (tens of points); small or awkward zones are worth a lot (hundreds, with the smallest spots at the top of the scale).
+- Layouts vary by round: classic bullseyes, rings with holes, narrow strips, clusters of tiny pads, and distant islands that need a near-perfect glide.
+- The central tension is the landing roll: high-value zones are small, and a fast approach bounces or rolls you off them.
+- A game runs a set number of rounds (flights), and the highest total wins.
+
+## Bananas and items
+
+- Bananas float in lines and arcs along the flight path. In the original they give small points (10 for a single, 20 for a bunch), but mainly they earn items.
+- Items affect the landing or the score:
+  - **Brake Ball:** the ball barely rolls after landing.
+  - **Magnet Ball:** the ball sticks where it touches down.
+  - **Weight Ball:** a heavier ball that resists wind and bouncing (from memory, not confirmed by the wikis).
+  - **Double / Triple Score:** multiplies that flight's landing score.
+  - **No wind:** removes wind for the round (confirmed for *Banana Mania*).
+- In *Banana Mania*, the item you get depends on the banana count: one removes wind, two gives Brake, three Double Score, four Magnet, five Triple Score, and going past five cycles the meter back down. So you sometimes skip bananas on purpose.
+
+## Wheel of Danger
+
+A roulette spins before the flight and you stop it with A. It adds a modifier for that round:
+
+- **Bombs** floating in the air; touching one zeroes your flight.
+- **Mines or spike balls** on the targets, which punish landing on them.
+- **Clouds** that hide the targets.
+- Later versions add positive slots such as more bananas or a 10% landing-score boost.
+
+## Version differences
+
+| Version | Turn structure | Notable changes |
+|---|---|---|
+| Monkey Target (SMB1) | Players take turns, one flight each | Wheel of Danger, banana-earned items |
+| Monkey Target 2 (SMB2) | Up to four players fly at once | Easier targets, pickups in the sky worth 10 points, multi-ball formation modes |
+| Banana Mania | Combines layouts from both | Banana-count item meter, ten-slot wheel |
+
+## Why it works
+
+- A single flight takes about 30 seconds and has one irreversible decision: when to close the ball.
+- The energy management is readable: height and speed are visibly traded against each other.
+- Risk scales with greed: the bananas pull you off the ideal line, and the best zones are the easiest to roll off.
+
+If this is groundwork for building something, I can make an original glide-and-land target game using these kinds of mechanics, but not a recreation of Monkey Target itself (its monkeys, target layouts, look or name).
+
+Sources:
+- [Monkey Target — Bananapedia](https://bananapedia.wiki.gg/wiki/Monkey_Target)
+- [Monkey Target 2 — Bananapedia](https://bananapedia.wiki.gg/wiki/Monkey_Target_2)
+- [Monkey Target (Banana Mania) — Bananapedia](https://bananapedia.wiki.gg/wiki/Monkey_Target_(Banana_Mania))
+- [Monkey Target guide — ludo.guide](https://www.ludo.guide/guide/banana-2/monkey-target)
+- [Super Monkey Ball — Giant Bomb](https://www.giantbomb.com/super-monkey-ball/3030-7247/)
+
+## I said
+
+build an original glide-and-land target game with these mechanics. The gameplay needs to be super-smooth, but with high-quality graphics.
