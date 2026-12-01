@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAKEOVER — a revolution in the Republic of Xerxes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="grain"></div>
+
+<!-- ================= TITLE ================= -->
+<section id="screen-title" class="screen">
+  <canvas id="titleCanvas"></canvas>
+  <div class="title-shade"></div>
+  <div class="title-content">
+    <div class="eyebrow">THE REPUBLIC OF XERXES · A CITY ON THE EDGE</div>
+    <h1 class="logo">TAKE<span>OVER</span></h1>
+    <p class="tagline">Storm the streets. Win the buildings. Oust President Xerxes — before he hunts you down.</p>
+    <div class="menu">
+      <button id="btnNew" class="cta">NEW REVOLUTION</button>
+      <button id="btnHow" class="ghost">FIELD MANUAL</button>
+      <button id="btnMute" class="ghost">SOUND: ON</button>
+    </div>
+    <div class="foot">A browser remake of the Commodore 64 game <em>Takeover</em> by Walwyn. All art, music and sound generated in code.</div>
+  </div>
+</section>
+
+<!-- ================= HOW TO PLAY ================= -->
+<section id="screen-howto" class="screen hidden">
+  <div class="panel howto">
+    <div id="howtoBody" class="howto-body"></div>
+    <div class="pager">
+      <button id="btnHowBack" class="ghost">◂ TITLE</button>
+      <div id="howtoDots" class="dots"></div>
+      <button id="btnHowPrev" class="ghost">◂ PREV</button>
+      <button id="btnHowNext" class="ghost">NEXT ▸</button>
+      <button id="btnHowPlay" class="cta hidden">DEFINE THE SCENARIO ▸</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCENARIO SETUP ================= -->
+<section id="screen-setup" class="screen hidden">
+  <div class="setup-wall"></div>
+  <div class="panel setup">
+    <div id="setupSteps" class="steps"></div>
+    <div class="eyebrow">DEFINE THE SCENARIO</div>
+    <h2 id="setupTitle">WHICH GOVERNMENT WILL YOU OVERTHROW?</h2>
+    <p id="setupSub" class="sub"></p>
+    <div id="setupBody" class="setup-body"></div>
+    <div class="pager">
+      <button id="btnSetupBack" class="ghost">◂ BACK</button>
+      <span class="spacer"></span>
+      <button id="btnSetupNext" class="cta hidden">NEXT ▸</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTEL DOSSIER ================= -->
+<section id="screen-dossier" class="screen hidden">
+  <div class="panel dossier">
+    <div class="eyebrow">REBEL COMMAND · EYES ONLY</div>
+    <h2>LIKELY TARGETS</h2>
+    <p id="dossierHead" class="sub"></p>
+    <p class="sub">At the start of the game, will any of the following buildings join the rebels? Make a note of the likely targets!</p>
+    <div id="dossierList" class="dossier-list"></div>
+    <div class="pager"><span class="spacer"></span><button id="btnDossierGo" class="cta">TO THE STREETS ▸</button></div>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="screen-game" class="screen hidden">
+  <header id="topbar">
+    <div class="tb-left">
+      <div id="hudSide" class="hud-side rebel">YOUR TURN</div>
+      <div id="hudMove" class="hud-move">MOVE <b>1</b> OF 4</div>
+    </div>
+    <div class="tb-pop">
+      <div class="pop"><span class="lbl govt">GOVERNMENT</span><div class="bar"><i id="popGovt"></i></div><b id="popGovtV">3</b></div>
+      <div class="pop"><span class="lbl rebel">REBELS</span><div class="bar"><i id="popReb"></i></div><b id="popRebV">2.5</b></div>
+      <div class="pop-title">POPULARITY</div>
+    </div>
+    <div class="tb-pts">
+      <div class="pts govt"><span>GOVERNMENT</span><b id="ptsGovt">0</b></div>
+      <div class="target">FIRST<br>TO 35</div>
+      <div class="pts rebel"><span>REBELS</span><b id="ptsReb">0</b></div>
+    </div>
+    <div class="tb-btns">
+      <button id="btnBattles" title="Shorten the battle sequences">BATTLES: FULL</button>
+      <button id="btnMenu">MENU</button>
+    </div>
+  </header>
+
+  <div class="game-main">
+    <div id="mapWrap"><canvas id="board"></canvas></div>
+    <aside id="side">
+      <div id="cmds">
+        <button id="btnIntel">REPORT <kbd>R</kbd></button>
+        <button id="btnActivate">STORM <kbd>S</kbd></button>
+        <button id="btnPass">NO MOVE <kbd>N</kbd></button>
+      </div>
+      <div id="prompt"></div>
+      <div id="sideBody"></div>
+    </aside>
+  </div>
+
+  <footer id="log"></footer>
+  <div id="tip" class="hidden"></div>
+  <div id="banner" class="banner"><div id="bannerTitle"></div><div id="bannerSub"></div></div>
+
+  <!-- attack cutscene -->
+  <div id="battleOverlay" class="overlay hidden">
+    <canvas id="battleCanvas"></canvas>
+    <div class="bt-frame">
+      <div class="bt-head">
+        <div class="bt-title"></div>
+        <div class="bt-sub"></div>
+      </div>
+      <div class="bt-result hidden"></div>
+      <div class="bt-skip">CLICK OR PRESS SPACE TO SKIP ▸</div>
+    </div>
+    <div class="scan"></div>
+  </div>
+
+  <!-- news bulletin -->
+  <div id="newsOverlay" class="overlay hidden">
+    <div class="tv">
+      <div class="tv-screen">
+        <canvas id="newsCanvas"></canvas>
+        <div class="tv-live"><i></i>LIVE</div>
+        <div class="tv-station"></div>
+        <div class="tv-lower"><div class="tv-kicker">LATE NEWS</div><div class="tv-head"></div><div class="tv-effect hidden"></div></div>
+        <div class="scan"></div>
+      </div>
+      <div class="tv-foot">CLICK OR PRESS SPACE TO CONTINUE ▸</div>
+    </div>
+  </div>
+
+  <!-- pause menu -->
+  <div id="modal" class="overlay hidden"><div class="panel"><div id="modalBody"></div></div></div>
+</section>
+
+<!-- ================= END ================= -->
+<section id="screen-end" class="screen hidden">
+  <canvas id="endCanvas"></canvas>
+  <div id="endCaption" class="end-cap"></div>
+  <div id="closeout" class="closeout">
+    <div class="eyebrow">AFTERTIME · REPUBLIC OF XERXES</div>
+    <h2 id="closeTitle"></h2>
+    <p id="closeText" class="close-text"></p>
+    <div id="closeStats" class="close-stats"></div>
+    <div class="menu">
+      <button id="btnAgain" class="cta">NEW SCENARIO</button>
+      <button id="btnReplay" class="ghost">REPLAY THIS SCENARIO</button>
+      <button id="btnMenu2" class="ghost">MAIN MENU</button>
+    </div>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/board.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/news.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
